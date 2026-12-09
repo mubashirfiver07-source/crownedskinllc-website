@@ -207,11 +207,22 @@ export default function App() {
           <Logo />
           <p>A {COMPANY.state} limited liability company providing e-commerce marketplace services.</p>
         </div>
-        <div className="flinks">{links.map(([t, h]) => <a key={h} href={home(h)}>{t}</a>)}</div>
+        <div className="fcol">
+          <h4>Company</h4>
+          {links.map(([t, h]) => <a key={h} href={home(h)}>{t}</a>)}
+        </div>
+        <div className="fcol">
+          <h4>Legal</h4>
+          {Object.entries(POLICIES).map(([k, v]) => <a key={k} href={`#${k}`}>{v.title}</a>)}
+        </div>
+        <address className="fcol fcontact">
+          <h4>Contact</h4>
+          <a href="tel:+16592290420"><span>Phone</span>{COMPANY.phone}</a>
+          <a href={`mailto:${COMPANY.email}`}><span>Email</span>{COMPANY.email}</a>
+          <p><span>Address</span>{COMPANY.address}</p>
+          <a href={`https://${COMPANY.domain}`}><span>Website</span>{COMPANY.domain}</a>
+        </address>
         <div className="legal">
-          <div className="policy-nav">
-            {Object.entries(POLICIES).map(([k, v]) => <a key={k} href={`#${k}`}>{v.title}</a>)}
-          </div>
           © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.domain}
           <br />TikTok, Amazon, Walmart and eBay are trademarks of their respective owners. {COMPANY.name} is an independent service provider and is not affiliated with them.
         </div>

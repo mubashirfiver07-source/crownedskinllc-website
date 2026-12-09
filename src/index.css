@@ -140,3 +140,14 @@ button{font:inherit;cursor:pointer;border:0}
 .policy-links a:hover{color:#9a7300}
 .policy-nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:.7rem;font-size:.85rem;color:#bfc2bb}
 .policy-nav a:hover{color:var(--y)}
+
+/* Footer columns */
+.footer{grid-template-columns:1.6fr 1fr 1fr 1.6fr;gap:2.4rem}
+.fcol{display:flex;flex-direction:column;gap:.55rem;font-style:normal}
+.fcol h4{font-family:Sora,system-ui,sans-serif;color:var(--w);font-size:.95rem;margin-bottom:.3rem}
+.fcol a,.fcol p{color:#bfc2bb;font-size:.92rem}
+.fcol a:hover{color:var(--y)}
+.fcontact a,.fcontact p{display:grid;gap:.1rem}
+.fcontact span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#878a84}
+@media (max-width:900px){.footer{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer{grid-template-columns:1fr}}
