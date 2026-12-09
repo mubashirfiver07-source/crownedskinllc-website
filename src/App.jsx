@@ -194,8 +194,8 @@ export default function App() {
           <div>
             <h2>Tell us about your store</h2>
             <p className="sub">We reply within one business day with a short audit and a recommended plan.</p>
-            <p className="info"><b>Email</b>{COMPANY.email}</p>
-            <p className="info"><b>Phone</b>{COMPANY.phone}</p>
+            <p className="info"><b>Email</b><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+            <p className="info"><b>Phone</b><a href="tel:+16592290420">{COMPANY.phone}</a></p>
             <p className="info"><b>Address</b>{COMPANY.address}</p>
           </div>
           <Contact />

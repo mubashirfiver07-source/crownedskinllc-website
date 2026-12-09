@@ -6,7 +6,7 @@ export const COMPANY = {
   tagline: "E-commerce marketplace services",
   domain: "crownedskinllc.online",
   email: "info@crownedskinllc.online",
-  phone: "+1 (000) 000-0000",
+  phone: "+1 (659) 229-0420",
   address: "1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110",
   state: "New Mexico",
 };
