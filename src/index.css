@@ -151,3 +151,20 @@ button{font:inherit;cursor:pointer;border:0}
 .fcontact span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#878a84}
 @media (max-width:900px){.footer{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.footer{grid-template-columns:1fr}}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;align-items:start}
+.about-copy>p{color:#3c3f44;max-width:40rem;margin-bottom:1rem}
+.kicker.dark-k{color:#9a7300}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.8rem}
+.values div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.values h3{font-size:1.05rem;margin-bottom:.35rem}
+.values p{color:var(--mut);font-size:.9rem}
+.facts{background:var(--g);color:var(--w);border-radius:18px;padding:1.8rem}
+.facts h3{font-size:1.15rem;margin-bottom:1rem;color:var(--y)}
+.facts dl div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.6rem 0;border-top:1px solid #34353b;font-size:.92rem}
+.facts dt{color:#9a9d97}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.facts a:hover{color:var(--y)}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:560px){.values{grid-template-columns:1fr}.facts dl div{grid-template-columns:1fr;gap:.1rem}}

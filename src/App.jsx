@@ -114,7 +114,7 @@ export default function App() {
   }, []);
   const policy = POLICIES[hash] ? hash : null;
   const home = (h) => (policy ? `#top` : h);
-  const links = [["Services", "#services"], ["Process", "#process"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Contact", "#contact"]];
+  const links = [["About", "#about"], ["Services", "#services"], ["Process", "#process"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Contact", "#contact"]];
 
   return (
     <>
@@ -156,6 +156,35 @@ export default function App() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="band about" id="about">
+          <div className="about-copy">
+            <p className="kicker dark-k">About us</p>
+            <h2>A US e-commerce company that runs marketplace stores for sellers</h2>
+            <p>{COMPANY.name} is a {COMPANY.state} limited liability company that helps brands and sellers launch and grow on TikTok Shop, Amazon, Walmart and eBay. We set up seller accounts, build listings that convert, run ads and handle the day-to-day work, so you can focus on your products.</p>
+            <p>We work with new sellers getting their first store approved and with existing sellers who want to expand to more marketplaces. Every client gets a clear plan, honest advice about what each marketplace requires, and a weekly report on how the store is doing.</p>
+            <div className="values">
+              <div><h3>Honest</h3><p>We tell you what each marketplace requires and never promise results we can't control.</p></div>
+              <div><h3>Hands-on</h3><p>We do the work ourselves: listings, ads, catalogue and orders.</p></div>
+              <div><h3>Compliant</h3><p>We follow each platform's policies, so your accounts stay healthy.</p></div>
+            </div>
+          </div>
+          <aside className="facts" aria-label="Company details">
+            <h3>Company details</h3>
+            <dl>
+              <div><dt>Legal name</dt><dd>{COMPANY.name}</dd></div>
+              <div><dt>Entity type</dt><dd>{COMPANY.entity}</dd></div>
+              <div><dt>State of formation</dt><dd>{COMPANY.state}, USA</dd></div>
+              <div><dt>Formed</dt><dd>{COMPANY.formed}</dd></div>
+              <div><dt>NM SOS file number</dt><dd>{COMPANY.fileNumber}</dd></div>
+              <div><dt>Founder &amp; member</dt><dd>{COMPANY.founder}</dd></div>
+              <div><dt>Business</dt><dd>E-commerce marketplace services</dd></div>
+              <div><dt>Address</dt><dd>{COMPANY.address}</dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+16592290420">{COMPANY.phone}</a></dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+            </dl>
+          </aside>
         </section>
 
         <section className="band dark" id="process">

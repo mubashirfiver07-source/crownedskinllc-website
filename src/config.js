@@ -9,6 +9,10 @@ export const COMPANY = {
   phone: "+1 (659) 229-0420",
   address: "1209 Mountain Road Pl NE, Ste R, Albuquerque, NM 87110",
   state: "New Mexico",
+  founder: "Mubashir Iqbal",
+  formed: "November 10, 2026",
+  fileNumber: "3324394",
+  entity: "Single-member limited liability company",
 };
 
 export const MARKETS = [
