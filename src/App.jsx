@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { COMPANY, MARKETS, STEPS, PACKAGES, FAQ, BOT } from "./config.js";
+import Logo from "./Logo.jsx";
+import PolicyPage, { POLICIES } from "./Policies.jsx";
 
 /* Hero picture: a seller dashboard with four marketplace channels */
 function Dashboard() {
@@ -100,20 +102,32 @@ function Contact() {
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  const [hash, setHash] = useState(() => location.hash.slice(1));
+  useEffect(() => {
+    const on = () => {
+      const h = location.hash.slice(1);
+      setHash(h);
+      if (POLICIES[h]) window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  const policy = POLICIES[hash] ? hash : null;
+  const home = (h) => (policy ? `#top` : h);
   const links = [["Services", "#services"], ["Process", "#process"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Contact", "#contact"]];
 
   return (
     <>
       <header className="header">
-        <a href="#top" className="logo"><span className="mark">CS</span>{COMPANY.short}</a>
+        <Logo />
         <nav className={menu ? "open" : ""}>
-          {links.map(([t, h]) => <a key={h} href={h} onClick={() => setMenu(false)}>{t}</a>)}
+          {links.map(([t, h]) => <a key={h} href={policy ? "#top" : h} onClick={() => { setMenu(false); if (policy) setTimeout(() => document.querySelector(h)?.scrollIntoView(), 50); }}>{t}</a>)}
         </nav>
         <a href="#contact" className="btn sm hide-sm">Free audit</a>
         <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">☰</button>
       </header>
 
-      <main id="top">
+      {policy ? <PolicyPage id={policy} /> : <main id="top">
         <section className="hero band">
           <div>
             <p className="kicker">{COMPANY.tagline}</p>
@@ -186,16 +200,19 @@ export default function App() {
           </div>
           <Contact />
         </section>
-      </main>
+      </main>}
 
       <footer className="footer band">
         <div>
-          <a href="#top" className="logo"><span className="mark">CS</span>{COMPANY.short}</a>
+          <Logo />
           <p>A {COMPANY.state} limited liability company providing e-commerce marketplace services.</p>
         </div>
-        <div className="flinks">{links.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</div>
+        <div className="flinks">{links.map(([t, h]) => <a key={h} href={home(h)}>{t}</a>)}</div>
         <div className="legal">
-          © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.domain} · Privacy policy · Terms of service · Refund policy
+          <div className="policy-nav">
+            {Object.entries(POLICIES).map(([k, v]) => <a key={k} href={`#${k}`}>{v.title}</a>)}
+          </div>
+          © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.domain}
           <br />TikTok, Amazon, Walmart and eBay are trademarks of their respective owners. {COMPANY.name} is an independent service provider and is not affiliated with them.
         </div>
       </footer>
